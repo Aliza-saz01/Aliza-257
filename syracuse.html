@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Expert web development services in Syracuse, NY. Zaheer's Dev Lab builds custom websites, e-commerce solutions, and SEO for businesses in Central New York.">
+    <meta name="keywords" content="web development Syracuse NY, website design Syracuse, Syracuse web developer, e-commerce Syracuse, SEO Syracuse, Central New York web design, Syracuse tech">
+    <meta name="robots" content="index, follow">
+    <title>Expert Web Development in Syracuse, NY | Zaheer's Dev Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #f7a928;
+            --text-color: #3e5055;
+            --section-bg-color: #f5f5f5;
+            --white-color: #fff;
+            --dark-text-on-primary: #3e5055;
+            --box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: var(--dark-text-on-primary);
+        }
+
+        .main-nav {
+            display: flex;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: var(--dark-text-on-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+        
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white-color);
+            box-shadow: var(--box-shadow);
+            border-radius: 5px;
+            padding: 10px 0;
+            z-index: 1001;
+        }
+        
+        .dropdown li {
+            margin: 0;
+        }
+        
+        .dropdown li a {
+            color: var(--text-color);
+            padding: 10px 20px;
+            display: block;
+            white-space: nowrap;
+        }
+        
+        .dropdown li a:hover {
+            background-color: var(--section-bg-color);
+        }
+        
+        .has-dropdown:hover .dropdown {
+            display: block;
+        }
+        
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark-text-on-primary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .section {
+            padding: 80px 15px;
+            background-color: var(--section-bg-color);
+        }
+        
+        .section:nth-of-type(odd) {
+             background-color: var(--white-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .hero {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 100px 15px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-form {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .hero-form h2 {
+            margin-bottom: 20px;
+        }
+
+        .hero-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-form button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            border: 2px solid var(--dark-text-on-primary);
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-form button:hover {
+            background-color: var(--dark-text-on-primary);
+            color: var(--primary-color);
+        }
+
+        .process-grid, .features-grid, .services-grid, .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .process-item, .feature-item, .service-item, .testimonial-item {
+            background: var(--white-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .process-item:hover, .feature-item:hover, .service-item:hover, .testimonial-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .process-item i, .feature-item i, .service-item i {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .process-item h3, .feature-item h3, .service-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .about {
+            padding: 60px 15px;
+        }
+
+        .about-content {
+            flex-direction: column;
+        }
+        
+        .why-choose-us {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 80px 15px;
+            text-align: center;
+        }
+
+        .why-choose-us h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .why-choose-us p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .faq-item {
+            background: var(--white-color);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        .faq-question .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 20px;
+        }
+        
+        .faq-item.active .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+        }
+
+        .testimonial-item h4 {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: var(--text-color);
+        }
+        
+        .testimonial-item h4::before {
+            content: '\2014 \00A0';
+        }
+
+        .contact-info {
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        footer {
+            background-color: var(--text-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 60px;
+        }
+
+        /* Responsive Styles */
+        @media (min-width: 768px) {
+            .process-grid, .features-grid, .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            .hero h1 {
+                font-size: 3.5em;
+            }
+            .hero p {
+                font-size: 1.2em;
+            }
+            .about-content {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .process-grid, .features-grid, .services-grid, .testimonials-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .main-nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: var(--primary-color);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                padding: 20px 0;
+            }
+            .main-nav.active {
+                display: flex;
+            }
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+            nav ul li {
+                margin: 10px 0;
+            }
+            .mobile-nav-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            .has-dropdown .dropdown {
+                display: none;
+                position: static;
+                background-color: transparent;
+                box-shadow: none;
+                padding: 0;
+            }
+            .has-dropdown:hover .dropdown {
+                display: block;
+            }
+            .has-dropdown > a {
+                pointer-events: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <div class="logo"><a href="index.html">Zaheer's Dev Lab</a></div>
+            <button class="mobile-nav-toggle" id="mobile-nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li class="has-dropdown">
+                        <a href="#" class="active">Locations</a>
+                        <ul class="dropdown">
+                            <li><a href="rochester.html">Rochester</a></li>
+                            <li><a href="buffalo.html">Buffalo</a></li>
+                            <li><a href="albany.html">Albany</a></li>
+                            <li><a href="syracuse.html" class="active">Syracuse</a></li>
+                            <li><a href="ithaca.html">Ithaca</a></li>
+                            <li><a href="utica.html">Utica</a></li>
+                            <li><a href="longisland.html">Long Island</a></li>
+                            <li><a href="binghamton.html">Binghamton</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Leading Web Development for Syracuse, NY</h1>
+                <p>
+                   From the historic Armory Square to the bustling Syracuse University campus, Zaheer's Dev Lab is the premier web development partner for businesses in Syracuse and Central New York. We build powerful, high-performance websites for the region's growing tech sector, its educational institutions, and the diverse small businesses that drive the 315. We understand Syracuse's spirit of innovation and create digital experiences that foster growth.
+                </p>
+                <div class="hero-form">
+                    <h2>Get a Free Quote for Your Syracuse Business</h2>
+                    <form action="#" method="post">
+                        <input type="text" name="name" placeholder="Your Full Name" required>
+                        <input type="email" name="email" placeholder="Your Email Address" required>
+                        <input type="tel" name="phone" placeholder="Your Phone Number">
+                        <button type="submit">Start My Syracuse Project</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="section">
+            <div class="container">
+                <h2 class="section-title">Our Syracuse-Centric Web Design Process</h2>
+                <div class="process-grid">
+                    <div class="process-item">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>1. Discovery & Central NY Market Analysis</h3>
+                        <p>Our process begins with a deep dive into your Syracuse-based business. We explore your specific goals, your target audience within Central New York, and the competitive landscape. This allows us to build a tailored strategy that resonates with the unique character of the Syracuse market, from downtown to the surrounding suburbs.</p>
+                    </div>
+                    <div class="process-item">
+                        <i class="fas fa-code"></i>
+                        <h3>2. Design & Development for the 315</h3>
+                        <p>Here, your vision becomes a reality. We design a compelling user experience that reflects your brand's identity and captivates your Syracuse audience. Our developers then construct a technically superior website with clean, efficient code, ensuring it is fast, secure, and perfectly responsive for every user in the 315 area code.</p>
+                    </div>
+                    <div class="process-item">
+                        <i class="fas fa-rocket"></i>
+                        <h3>3. Launch & Grow Your Syracuse Footprint</h3>
+                        <p>A successful launch is only the beginning. We oversee the entire deployment process for a flawless transition. After launch, we offer dedicated support to maintain your site's peak performance, providing data-driven insights and local SEO strategies to help you continuously grow your business right here in Syracuse.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">Your Local Syracuse Web Development Partner</h2>
+                        <p>I'm Zaheer Ahmad Safeer, the founder of Zaheer's Dev Lab. My goal is to empower Syracuse businesses with a significant competitive advantage through exceptional web development. I am more than just a developer; I am a dedicated partner committed to the growth of Central New York. I believe in forging strong relationships through transparent communication and a mutual objective: to ensure your business succeeds online.</p>
+                        <p>By concentrating on the Syracuse, NY market, I offer a degree of local insight that larger, out-of-town agencies simply cannot provide. I understand what makes our city unique, from its educational institutions to its growing tech sector, and I create websites that connect with the people of Central New York. With extensive expertise in modern web technologies and a steadfast commitment to your success, I am prepared to build a powerful digital platform that will drive real growth for your Syracuse-based enterprise.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="container">
+                <h2 class="section-title">What Your Syracuse Website Will Include</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Advanced Security</h3>
+                        <p>We safeguard your Syracuse business and its customers with the latest security protocols. Your website will be a secure fortress, protecting vital data and fostering trust with your user base.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h3>Lightning-Fast Speed</h3>
+                        <p>A website that loads in a flash is essential for keeping Syracuse users engaged. We fine-tune every component for speed, delivering a superior user experience that also enhances your local search rankings.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Perfect Mobile Experience</h3>
+                        <p>Your website will look and operate flawlessly, whether viewed on a smartphone on the Syracuse University campus or a desktop in a downtown office. We ensure a seamless experience across all devices.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-search-dollar"></i>
+                        <h3>Syracuse-Focused SEO</h3>
+                        <p>We construct websites with a robust technical SEO framework designed to achieve high rankings in local Syracuse search results. We help customers in your area find you before they find your rivals.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-database"></i>
+                        <h3>Regular Automated Backups</h3>
+                        <p>Enjoy total peace of mind. We conduct regular automated backups of your entire website, ensuring your valuable Syracuse business data is always secure and can be quickly restored if needed.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-tools"></i>
+                        <h3>Simple Content Management</h3>
+                        <p>You are in command. We provide an easy-to-use Content Management System (CMS) that enables you to update your own content, promotions, and news without requiring any technical assistance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-choose-us" class="section why-choose-us">
+            <div class="container">
+                <h2 class="section-title" style="color: var(--dark-text-on-primary)">Why a Syracuse-Focused Web Developer?</h2>
+                <p>In a city known for its educational institutions, growing tech sector, and strong community, a generic website fails to capture your brand's essence. You need a web developer who gets Syracuse. At Zaheer's Dev Lab, we are exclusively dedicated to the Central New York market. We know the local economy and what motivates customers here. This specialized knowledge allows us to create a more effective, targeted, and profitable website for your business than any non-local agency ever could.</p>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="container">
+                <h2 class="section-title">Web Services for the Syracuse Community</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <i class="fas fa-palette"></i>
+                        <h3>Custom Web Design for Syracuse Brands</h3>
+                        <p>We craft stunning, unique designs that embody the spirit of your Syracuse business and deliver an exceptional user experience that converts visitors into loyal patrons.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-code"></i>
+                        <h3>Custom WordPress Solutions</h3>
+                        <p>For ultimate flexibility, we develop custom WordPress themes and plugins tailored to your specific business processes, giving you full authority over your Syracuse-based operations.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-cogs"></i>
+                        <h3>API & Systems Integration</h3>
+                        <p>We link your website to the essential tools you use to manage your Syracuse business, from CRMs to inventory management systems, simplifying your operations and boosting efficiency.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>E-commerce for Syracuse Retailers</h3>
+                        <p>We construct powerful, secure, and intuitive online stores that enable you to sell your products to customers throughout Syracuse, Onondaga County, and beyond.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Local SEO for Syracuse Businesses</h3>
+                        <p>Our targeted SEO strategies are engineered to improve your visibility in local search results, attracting more qualified leads from customers in the Syracuse area who are actively searching for your products or services.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-headset"></i>
+                        <h3>Dedicated Support & Maintenance</h3>
+                        <p>We offer dependable, ongoing support to keep your website secure, current, and operating at peak performance, freeing you to concentrate on what you do best: running your Syracuse business.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="container">
+                <h2 class="section-title">Syracuse Web Development FAQs</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How can a new website help my business thrive in Onondaga County?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A professional, locally-optimized website increases your visibility to customers in Syracuse and its surrounding areas. It builds trust, highlights your unique offerings, and creates a direct path for customer interaction and sales, setting you apart from the competition.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you understand the specific needs of the Syracuse, NY market?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes. We understand the diverse economy of Syracuse, from its educational institutions to its growing tech and healthcare sectors. We create websites that resonate with the local culture and meet the specific demands of businesses and consumers in the 315 area.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What is the typical cost for a small business website in Syracuse?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>The cost is based on the project's scope. We are committed to providing excellent value and offer detailed, transparent quotes customized to your needs and budget. Contact us for a free, no-pressure estimate for your Syracuse business.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Can you help my website rank on Google for Syracuse-related searches?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes. Local SEO is a core component of our service. We employ a range of tactics, including technical optimization, local keyword research, and content strategies, to significantly boost your chances of ranking on the first page of Google for searches in the Syracuse area.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>I have an old website. Can you redesign it?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Certainly. We specialize in redesigning outdated websites, converting them into modern, mobile-friendly, and effective digital platforms. A redesign can greatly enhance user experience, search engine visibility, and conversion rates for your Syracuse business.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What kind of Syracuse businesses do you work with?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We collaborate with a wide array of Syracuse businesses, including restaurants in Armory Square, educational institutions, healthcare providers, tech startups, and local retailers. Our solutions are always tailored to the individual client.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section">
+            <div class="container">
+                <h2 class="section-title">What Syracuse Businesses Are Saying</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-item">
+                        <p>"Zaheer's Dev Lab is a true asset to the Syracuse business community. They understood our vision and built a website that perfectly captures our brand. Our online engagement has significantly increased since the launch. If you're a local business, look no further."</p>
+                        <h4>- Emily R., Owner of a cafe in Armory Square, Syracuse</h4>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"As a tech startup, we needed a world-class website. Zaheer delivered a site that is both beautiful and highly functional. His dedication and technical expertise are unmatched. He is the best web developer in Syracuse."</p>
+                        <h4>- Dr. Alex L., Founder of a software startup near Syracuse University</h4>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"We needed a professional website for our healthcare practice in Syracuse. Zaheer's Dev Lab created a site that is elegant, informative, and easy to navigate. We have received numerous compliments from patients. I highly recommend their services."</p>
+                        <h4>- Dr. Sarah P., Practice Manager at a healthcare clinic in Syracuse</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-info">
+            <div class="container">
+                <h2 class="section-title">Let's Build Your Syracuse Digital Future</h2>
+                <p>Ready to empower your Syracuse business with a website that delivers results? Contact us today for a free, no-obligation consultation. We are eager to learn about your goals and discuss how we can help you succeed in the dynamic Central New York market.</p>
+                <p><strong>Address:</strong> Rawalpindi, Pakistan</p>
+                <p><strong>Phone:</strong> +923361825669</p>
+                <p><strong>Email:</strong> zaheerahmadsafeer2@gmail.com</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Zaheer's Dev Lab. All Rights Reserved. | Proudly Serving Syracuse, NY</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Mobile Navigation
+        const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+        const mainNav = document.getElementById('main-nav');
+
+        mobileNavToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+    </script>
+</body>
+</html>

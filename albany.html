@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Leading web development services in Albany, NY. Aliza's Dev Lab serves the Capital Region with custom websites, SEO, and e-commerce solutions for Tech Valley businesses.">
+    <meta name="keywords" content="web development Albany NY, website design Albany, Albany web developer, Capital Region web design, Tech Valley web services, SEO Albany">
+    <meta name="robots" content="index, follow">
+    <title>Expert Web Development in Albany, NY | Aliza's Dev Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #f7a928;
+            --text-color: #3e5055;
+            --section-bg-color: #f5f5f5;
+            --white-color: #fff;
+            --dark-text-on-primary: #3e5055;
+            --box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: var(--dark-text-on-primary);
+        }
+
+        .main-nav {
+            display: flex;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: var(--dark-text-on-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+        
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white-color);
+            box-shadow: var(--box-shadow);
+            border-radius: 5px;
+            padding: 10px 0;
+            z-index: 1001;
+        }
+        
+        .dropdown li {
+            margin: 0;
+        }
+        
+        .dropdown li a {
+            color: var(--text-color);
+            padding: 10px 20px;
+            display: block;
+            white-space: nowrap;
+        }
+        
+        .dropdown li a:hover {
+            background-color: var(--section-bg-color);
+        }
+        
+        .has-dropdown:hover .dropdown {
+            display: block;
+        }
+        
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark-text-on-primary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .section {
+            padding: 80px 15px;
+            background-color: var(--section-bg-color);
+        }
+        
+        .section:nth-of-type(odd) {
+             background-color: var(--white-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .hero {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 100px 15px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-form {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .hero-form h2 {
+            margin-bottom: 20px;
+        }
+
+        .hero-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-form button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            border: 2px solid var(--dark-text-on-primary);
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-form button:hover {
+            background-color: var(--dark-text-on-primary);
+            color: var(--primary-color);
+        }
+
+        .process-grid, .features-grid, .services-grid, .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .process-item, .feature-item, .service-item, .testimonial-item {
+            background: var(--white-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .process-item:hover, .feature-item:hover, .service-item:hover, .testimonial-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .process-item i, .feature-item i, .service-item i {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .process-item h3, .feature-item h3, .service-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .about {
+            padding: 60px 15px;
+        }
+
+        .about-content {
+            flex-direction: column;
+        }
+        
+        .why-choose-us {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 80px 15px;
+            text-align: center;
+        }
+
+        .why-choose-us h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .why-choose-us p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .faq-item {
+            background: var(--white-color);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        .faq-question .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 20px;
+        }
+        
+        .faq-item.active .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+        }
+
+        .testimonial-item h4 {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: var(--text-color);
+        }
+        
+        .testimonial-item h4::before {
+            content: '\2014 \00A0';
+        }
+
+        .contact-info {
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        footer {
+            background-color: var(--text-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 60px;
+        }
+
+        /* Responsive Styles */
+        @media (min-width: 768px) {
+            .process-grid, .features-grid, .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            .hero h1 {
+                font-size: 3.5em;
+            }
+            .hero p {
+                font-size: 1.2em;
+            }
+            .about-content {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .process-grid, .features-grid, .services-grid, .testimonials-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .main-nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: var(--primary-color);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                padding: 20px 0;
+            }
+            .main-nav.active {
+                display: flex;
+            }
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+            nav ul li {
+                margin: 10px 0;
+            }
+            .mobile-nav-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            .has-dropdown .dropdown {
+                display: none;
+                position: static;
+                background-color: transparent;
+                box-shadow: none;
+                padding: 0;
+            }
+            .has-dropdown:hover .dropdown {
+                display: block;
+            }
+            .has-dropdown > a {
+                pointer-events: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <div class="logo"><a href="index.html">Aliza's Dev Lab</a></div>
+            <button class="mobile-nav-toggle" id="mobile-nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li class="has-dropdown">
+                        <a href="#" class="active">Locations</a>
+                        <ul class="dropdown">
+                            <li><a href="rochester.html">Rochester</a></li>
+                            <li><a href="buffalo.html">Buffalo</a></li>
+                            <li><a href="albany.html" class="active">Albany</a></li>
+                            <li><a href="syracuse.html">Syracuse</a></li>
+                            <li><a href="ithaca.html">Ithaca</a></li>
+                            <li><a href="utica.html">Utica</a></li>
+                            <li><a href="longisland.html">Long Island</a></li>
+                            <li><a href="binghamton.html">Binghamton</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Leading Web Development for Albany, NY</h1>
+                <p>
+                   Zaheer's Dev Lab is the trusted web development agency for businesses in Albany and the entire Capital Region. We build sophisticated, high-performance websites for the government sector, the thriving Tech Valley ecosystem, and the small businesses that define our community. We understand the unique professional landscape of New York's state capital and deliver digital solutions that command respect.
+                </p>
+                <div class="hero-form">
+                    <h2>Get a Free Quote for Your Albany Business</h2>
+                    <form action="#" method="post">
+                        <input type="text" name="name" placeholder="Your Full Name" required>
+                        <input type="email" name="email" placeholder="Your Email Address" required>
+                        <input type="tel" name="phone" placeholder="Your Phone Number">
+                        <button type="submit">Start My Albany Project</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="section">
+            <div class="container">
+                <h2 class="section-title">Our Albany-Focused Web Design Process</h2>
+                <div class="process-grid">
+                    <div class="process-item">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>1. Discovery & Capital Region Strategy</h3>
+                        <p>Our process begins with a thorough analysis of your Albany-based organization. We delve into your objectives, your target audience within the Capital Region, and your specific industry challenges. This enables us to develop a comprehensive web strategy that aligns with the distinct professional environment of Albany, from the corridors of state government to the labs of Tech Valley.</p>
+                    </div>
+                    <div class="process-item">
+                        <i class="fas fa-code"></i>
+                        <h3>2. Design & Development for the 518</h3>
+                        <p>This is where your goals are translated into a powerful digital presence. We design a clean, professional user experience that conveys authority and engages your Albany audience. Our developers then construct a technically impeccable website with secure, efficient code, ensuring it is fast, accessible, and perfectly responsive for every user in the 518 area code.</p>
+                    </div>
+                    <div class="process-item">
+                        <i class="fas fa-rocket"></i>
+                        <h3>3. Launch & Grow Your Albany Influence</h3>
+                        <p>A successful launch is merely the first step. We manage the entire deployment for a seamless and secure transition. Post-launch, we offer dedicated support to maintain your site's integrity and performance, providing data-driven insights and local SEO strategies to help you continuously expand your influence and achieve your goals right here in Albany.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">Your Local Albany Web Development Specialist</h2>
+                        <p>I'm Zaheer Ahmad Safeer, founder of Zaheer's Dev Lab. My focus is to provide Albany businesses and organizations with a decisive digital advantage through superior web development. I am more than a developer; I am a dedicated partner invested in the success of the Capital Region. I believe in building lasting relationships based on clear communication and a shared commitment to achieving your strategic objectives.</p>
+                        <p>By concentrating on the Albany, NY market, I provide a level of local understanding that generic agencies cannot. I am familiar with the professional standards of the state capital and the innovation driving Tech Valley. This allows me to build websites that speak directly to the decision-makers and consumers of the Capital Region. With deep expertise in modern web technologies and a commitment to transparency, I am ready to build a powerful digital asset for your Albany-based organization.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="container">
+                <h2 class="section-title">What Your Albany Website Will Include</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Government-Grade Security</h3>
+                        <p>We protect your Albany organization and its stakeholders with the highest standards of web security. Your website will be a secure digital hub, safeguarding sensitive information and building confidence.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h3>High-Speed Performance</h3>
+                        <p>A website that loads instantly is critical for busy professionals. We optimize every aspect of your site for speed, ensuring a superior user experience that also enhances your search engine visibility.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Flawless Mobile Accessibility</h3>
+                        <p>Your website will function perfectly whether accessed on a smartphone in the Empire State Plaza or a desktop in a corporate office. We guarantee a seamless and accessible experience on all devices.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-search-dollar"></i>
+                        <h3>Albany-Centric SEO</h3>
+                        <p>We build websites with a powerful technical SEO foundation designed to rank high in local Albany search results. We help your target audience find you before they find your competitors in the Capital Region.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-database"></i>
+                        <h3>Reliable Automated Backups</h3>
+                        <p>Enjoy complete confidence in your data's safety. We perform regular automated backups of your entire website, ensuring your valuable information is secure and can be restored quickly if necessary.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-tools"></i>
+                        <h3>Effortless Content Management</h3>
+                        <p>You maintain full control. We provide an intuitive Content Management System (CMS) that allows your team to easily update content, post news, and manage information without technical assistance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-choose-us" class="section why-choose-us">
+            <div class="container">
+                <h2 class="section-title" style="color: var(--dark-text-on-primary)">Why an Albany-Focused Web Developer?</h2>
+                <p>In a region driven by government, healthcare, and technology, a generic website simply won't suffice. You need a web developer who understands the professional ecosystem of the Capital Region. At Zaheer's Dev Lab, we are dedicated to serving the Albany market. We understand the importance of security, accessibility, and professionalism. This local expertise allows us to build a more effective, targeted, and credible website for your organization than any non-local agency ever could.</p>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="container">
+                <h2 class="section-title">Web Services for the Capital Region</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <i class="fas fa-palette"></i>
+                        <h3>Professional Web Design</h3>
+                        <p>We create clean, professional, and user-friendly designs that reflect the credibility of your Albany-based organization and provide an exceptional user experience.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-code"></i>
+                        <h3>Custom Web Applications</h3>
+                        <p>For organizations with unique needs, we build custom web applications and themes from the ground up, ensuring your site meets your exact operational requirements.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-cogs"></i>
+                        <h3>API & System Integration</h3>
+                        <p>We connect your website to the essential platforms you use to run your organization, from government portals to internal databases, streamlining your workflows.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>E-commerce & Online Payments</h3>
+                        <p>We build secure and reliable e-commerce and payment-processing solutions for businesses and non-profits in the Albany area, making online transactions simple and safe.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Local SEO for Albany</h3>
+                        <p>Our targeted SEO strategies are designed to boost your visibility in local search results, driving more relevant traffic from individuals and organizations in the Capital Region.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-headset"></i>
+                        <h3>Dedicated Support & Maintenance</h3>
+                        <p>We offer reliable, ongoing support to keep your website secure, up-to-date, and running smoothly, allowing you to focus on your core mission in the Albany community.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="container">
+                <h2 class="section-title">Albany Web Development FAQs</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How can a new website help my organization succeed in the Capital Region?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A professional, locally-optimized website makes you more visible to your target audience in Albany, Schenectady, and Troy. It enhances credibility, clearly communicates your mission, and provides a vital channel for engagement and outreach.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you understand the needs of Tech Valley businesses?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes. We understand the fast-paced and innovative environment of Tech Valley. We build websites that are scalable, secure, and reflect the cutting-edge nature of your work, helping you attract talent and investment.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What is the typical cost for a professional website in Albany?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>The cost depends on the project's scope. We provide exceptional value and offer detailed, transparent quotes tailored to your specific requirements and budget. Contact us for a free, no-obligation estimate for your Albany organization.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Can you help my website rank on Google for Albany-related searches?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes. Local SEO is a cornerstone of our service. We use a variety of proven strategies to significantly improve your chances of ranking on the first page of Google for searches in the Albany and Capital Region area.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>We are a non-profit. Can you work with us?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolutely. We have experience working with non-profit organizations and can build websites that effectively communicate your mission, attract donors, and facilitate community engagement. We are proud to support the non-profit sector in Albany.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What kind of Albany businesses do you work with?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We partner with a diverse range of Albany organizations, including law firms, healthcare providers, tech startups, government contractors, professional associations, and local businesses. Our solutions are always customized to the client.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section">
+            <div class="container">
+                <h2 class="section-title">What Albany Businesses Are Saying</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-item">
+                        <p>"Zaheer's Dev Lab delivered a website that is both professional and highly functional. They understood the unique requirements of our industry and created a site that has become an invaluable asset for our firm. Their attention to detail is second to none."</p>
+                        <h4>- Michael P., Managing Partner at a law firm in Albany</h4>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"As a Tech Valley startup, we needed a website that reflected our innovative spirit. Zaheer created a site that is fast, modern, and perfectly showcases our technology. He is the go-to web developer for any tech company in the Capital Region."</p>
+                        <h4>- Dr. Emily C., CEO of a biotech startup in Rensselaer</h4>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"We needed a new website for our non-profit that was easy for our team to manage. Zaheer's Dev Lab built us a fantastic site on WordPress that has made it simple to communicate with our donors and volunteers. We are incredibly grateful for their expertise and support."</p>
+                        <h4>- Sarah J., Executive Director of a non-profit in Albany</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-info">
+            <div class="container">
+                <h2 class="section-title">Let's Build Your Albany Digital Future</h2>
+                <p>Ready to enhance your organization's digital presence with a website that delivers results? Contact us today for a free, no-obligation consultation. We are eager to learn about your goals and discuss how we can help you succeed in the Capital Region.</p>
+                <p><strong>Address:</strong> Karachi, Pakistan</p>
+                <p><strong>Phone:</strong> +923361825669</p>
+                <p><strong>Email:</strong> alizasdevlab@gmail.com</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Aliza's Dev Lab. All Rights Reserved. | Proudly Serving Albany, NY</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Mobile Navigation
+        const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+        const mainNav = document.getElementById('main-nav');
+
+        mobileNavToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+    </script>
+</body>
+</html>

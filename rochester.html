@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premier web development and design services in Rochester, NY. Zaheer's Dev Lab builds custom, high-performance websites to help Rochester businesses dominate the local market.">
+    <meta name="keywords" content="web development Rochester NY, website design Rochester, Rochester web developer, e-commerce Rochester, SEO Rochester, small business website Rochester, web design 585">
+    <meta name="robots" content="index, follow">
+    <title>Expert Web Development in Rochester, NY | Zaheer's Dev Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #f7a928;
+            --text-color: #3e5055;
+            --section-bg-color: #f5f5f5;
+            --white-color: #fff;
+            --dark-text-on-primary: #3e5055;
+            --box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--dark-text-on-primary);
+        }
+
+        .main-nav {
+            display: flex;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: var(--dark-text-on-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+        
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white-color);
+            box-shadow: var(--box-shadow);
+            border-radius: 5px;
+            padding: 10px 0;
+            z-index: 1001;
+        }
+        
+        .dropdown li {
+            margin: 0;
+        }
+        
+        .dropdown li a {
+            color: var(--text-color);
+            padding: 10px 20px;
+            display: block;
+            white-space: nowrap;
+        }
+        
+        .dropdown li a:hover {
+            background-color: var(--section-bg-color);
+        }
+        
+        .has-dropdown:hover .dropdown {
+            display: block;
+        }
+        
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark-text-on-primary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .section {
+            padding: 80px 15px;
+            background-color: var(--section-bg-color);
+        }
+        
+        .section:nth-of-type(odd) {
+             background-color: var(--white-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .hero {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 100px 15px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-form {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .hero-form h2 {
+            margin-bottom: 20px;
+        }
+
+        .hero-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-form button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            border: 2px solid var(--dark-text-on-primary);
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-form button:hover {
+            background-color: var(--dark-text-on-primary);
+            color: var(--primary-color);
+        }
+
+        .process-grid, .features-grid, .services-grid, .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .process-item, .feature-item, .service-item, .testimonial-item {
+            background: var(--white-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .process-item:hover, .feature-item:hover, .service-item:hover, .testimonial-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .process-item i, .feature-item i, .service-item i {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .process-item h3, .feature-item h3, .service-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .about {
+            padding: 60px 15px;
+        }
+
+        .about-content {
+            flex-direction: column;
+        }
+        
+        .why-choose-us {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 80px 15px;
+            text-align: center;
+        }
+
+        .why-choose-us h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .why-choose-us p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .faq-item {
+            background: var(--white-color);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        .faq-question .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 20px;
+        }
+        
+        .faq-item.active .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+        }
+
+        .testimonial-item h4 {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: var(--text-color);
+        }
+        
+        .testimonial-item h4::before {
+            content: '\2014 \00A0';
+        }
+
+        .contact-info {
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        footer {
+            background-color: var(--text-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 60px;
+        }
+
+        /* Responsive Styles */
+        @media (min-width: 768px) {
+            .process-grid, .features-grid, .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            .hero h1 {
+                font-size: 3.5em;
+            }
+            .hero p {
+                font-size: 1.2em;
+            }
+            .about-content {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .process-grid, .features-grid, .services-grid, .testimonials-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .main-nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: var(--primary-color);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                padding: 20px 0;
+            }
+            .main-nav.active {
+                display: flex;
+            }
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+            nav ul li {
+                margin: 10px 0;
+            }
+            .mobile-nav-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            .has-dropdown .dropdown {
+                display: none;
+                position: static;
+                background-color: transparent;
+                box-shadow: none;
+                padding: 0;
+            }
+            .has-dropdown:hover .dropdown {
+                display: block;
+            }
+            .has-dropdown > a {
+                pointer-events: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+                        <div class="logo"><a href="index.html" style="text-decoration: none; color: var(--dark-text-on-primary);">Zaheer's Dev Lab</a></div>
+            <button class="mobile-nav-toggle" id="mobile-nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li class="has-dropdown">
+                        <a href="#" class="active">Locations</a>
+                        <ul class="dropdown">
+                            <li><a href="rochester.html" class="active">Rochester</a></li>
+                            <li><a href="buffalo.html">Buffalo</a></li>
+                            <li><a href="albany.html">Albany</a></li>
+                            <li><a href="syracuse.html">Syracuse</a></li>
+                            <li><a href="ithaca.html">Ithaca</a></li>
+                            <li><a href="utica.html">Utica</a></li>
+                            <li><a href="longisland.html">Long Island</a></li>
+                            <li><a href="binghamton.html">Binghamton</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Rochester's Premier Web Development & Design</h1>
+                <p>
+                   Welcome to Zaheer's Dev Lab, your local partner for elite web development services right here in Rochester, NY. We empower Rochester-based businesses—from the innovative startups at the RIT Center for Urban Entrepreneurship to the established leaders in the optics and imaging industry—to build a powerful and profitable online presence. We understand the unique spirit of the Flower City and build websites that resonate with the 585 community.
+                </p>
+                <div class="hero-form">
+                    <h2>Get a Free Quote for Your Rochester Business</h2>
+                    <form action="#" method="post">
+                        <input type="text" name="name" placeholder="Your Full Name" required>
+                        <input type="email" name="email" placeholder="Your Email Address" required>
+                        <input type="tel" name="phone" placeholder="Your Phone Number">
+                        <button type="submit">Start My Rochester Project</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="section">
+            <div class="container">
+                <h2 class="section-title">Our Rochester-Focused Web Design Process</h2>
+                <div class="process-grid">
+                    <div class="process-item">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>1. Discovery & Rochester Market Strategy</h3>
+                        <p>Our process begins by immersing ourselves in your Rochester business. We analyze your goals, your target audience within Monroe County, and your local competitors. This deep dive allows us to craft a bespoke web strategy that ensures your digital presence is perfectly aligned with the nuances of the Rochester market, from the East End to College Town.</p>
+                    </div>
+                    <div class="process-item">
+                        <i class="fas fa-code"></i>
+                        <h3>2. Design & Development for the 585</h3>
+                        <p>This is where your vision takes digital form. We design a beautiful, intuitive user experience that captures your brand's essence and engages your Rochester audience. Our developers then build a technically flawless website using clean code and modern technologies, ensuring it's fast, secure, and perfectly responsive for every user in the 585 area code and beyond.</p>
+                    </div>
+                    <div class="process-item">
+                        <i class="fas fa-rocket"></i>
+                        <h3>3. Launch & Grow Your Rochester Presence</h3>
+                        <p>A successful launch is just the start. We manage the entire deployment for a seamless transition. Post-launch, we provide dedicated support to keep your site at peak performance. We offer data-driven insights and local SEO strategies to help you continuously expand your reach and grow your business right here in Rochester.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">Your Local Rochester Web Development Partner</h2>
+                        <p>I'm Zaheer Ahmad Safeer, founder of Zaheer's Dev Lab. My mission is to provide Rochester businesses with a competitive edge through superior web development. I'm not just a developer; I'm a dedicated partner invested in the success of our local economy. I believe in building strong relationships based on clear communication and a shared goal: to make your business thrive online.</p>
+                        <p>By focusing specifically on the Rochester, NY market, I bring a level of local understanding that generic agencies can't match. I know what makes our community tick, and I build websites that speak directly to the people of Monroe County. With a deep expertise in front-end technologies and a commitment to transparency, I am ready to build a powerful digital asset that drives real growth for your Rochester-based business.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="container">
+                <h2 class="section-title">What Your Rochester Website Will Include</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Ironclad Security</h3>
+                        <p>We protect your Rochester business and its customers with state-of-the-art security protocols. Your website will be a fortress, safeguarding sensitive data and building trust with your users.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h3>Blazing-Fast Performance</h3>
+                        <p>A website that loads instantly is crucial for keeping Rochester users engaged. We optimize every element for speed, ensuring a superior user experience that also boosts your local search rankings.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Flawless Mobile Experience</h3>
+                        <p>Your website will look and perform perfectly whether it's viewed on a phone during the Lilac Festival or a desktop in a downtown office. We guarantee a seamless experience on every device.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-search-dollar"></i>
+                        <h3>Rochester-Focused SEO</h3>
+                        <p>We build websites with a powerful technical SEO foundation designed to rank high in local Rochester search results. We help customers in your neighborhood find you before they find your competition.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-database"></i>
+                        <h3>Automated Weekly Backups</h3>
+                        <p>Enjoy complete peace of mind. We perform automated weekly backups of your entire website, ensuring your valuable Rochester business data is always safe and can be restored in an instant.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-tools"></i>
+                        <h3>Effortless Content Management</h3>
+                        <p>You're in the driver's seat. We provide an intuitive Content Management System (CMS) that allows you to easily update your own content, promotions, and news without needing any technical help.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-choose-us" class="section why-choose-us">
+            <div class="container">
+                <h2 class="section-title" style="color: var(--dark-text-on-primary)">Why a Rochester-Focused Web Developer?</h2>
+                <p>In a city with a rich history of innovation like Rochester, from the legacy of Kodak and Xerox to today's booming health tech and optics industries, a generic website is a disservice to your brand. You need a web developer who understands the local landscape. At Zaheer's Dev Lab, we are dedicated exclusively to the Rochester market. We know the difference between the South Wedge and the Neighborhood of the Arts. We understand the local economy and what drives customer decisions here. This local expertise allows us to build a more effective, more targeted, and more profitable website for your business than any out-of-state agency ever could.</p>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="container">
+                <h2 class="section-title">Web Services for the Rochester Community</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <i class="fas fa-palette"></i>
+                        <h3>Custom Web Design for Rochester Brands</h3>
+                        <p>We create stunning, original designs that capture the unique character of your Rochester business and provide an exceptional user experience that turns visitors into loyal customers.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-code"></i>
+                        <h3>Custom WordPress Development</h3>
+                        <p>For maximum flexibility, we build custom WordPress themes and plugins tailored to your specific business processes, giving you full control over your Rochester-based operations.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-cogs"></i>
+                        <h3>API & System Integration</h3>
+                        <p>We connect your website to the essential tools you use to run your Rochester business, from CRMs to inventory systems, streamlining your operations and saving you time.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>E-commerce for Rochester Retailers</h3>
+                        <p>We build powerful, secure, and easy-to-manage online stores that allow you to sell your products to customers across Rochester, Monroe County, and the world.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Local SEO for Rochester Businesses</h3>
+                        <p>Our targeted SEO strategies are designed to boost your visibility in local search results, driving more qualified traffic from customers in the Rochester area who are actively seeking your services.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-headset"></i>
+                        <h3>Dedicated Support & Maintenance</h3>
+                        <p>We provide reliable, ongoing support to keep your website secure, updated, and running flawlessly, allowing you to focus on what you do best: running your Rochester business.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="container">
+                <h2 class="section-title">Rochester Web Development FAQs</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How can a new website help my business compete in Monroe County?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A professional, locally-optimized website makes you more visible to customers in Rochester and surrounding towns. It builds credibility, showcases your unique value, and provides a direct channel for customer engagement and sales, helping you stand out from the competition.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you understand the specific challenges of the Rochester, NY market?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolutely. We understand the diverse economy of Rochester, from its industrial roots to its current status as a hub for technology and education. We build websites that appeal to the local aesthetic and address the specific needs of businesses and consumers in the 585 area.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What is the typical cost for a small business website in Rochester?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>The cost depends on the project's complexity. However, we pride ourselves on providing exceptional value. We offer detailed, transparent quotes tailored to your specific needs and budget. Contact us for a free, no-obligation estimate for your Rochester business.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Can you make my website rank well on Google for Rochester-based searches?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes. Local SEO is one of our core strengths. We use a variety of strategies, including technical optimization, local keyword targeting, and content creation, to significantly improve your chances of ranking on the first page of Google for searches in the Rochester area.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>I have an old website. Can you redesign it for me?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Definitely. We specialize in redesigning outdated websites, transforming them into modern, mobile-friendly, and effective digital assets. A redesign can dramatically improve user experience, search engine ranking, and conversion rates for your Rochester business.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What kind of Rochester businesses do you work with?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We partner with a diverse range of Rochester businesses, including restaurants in the Neighborhood of the Arts, manufacturing companies, health tech startups, professional service providers in downtown, and local retailers. Our solutions are always customized to the client.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section">
+            <div class="container">
+                <h2 class="section-title">What Rochester Businesses Are Saying</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-item">
+                        <p>"Zaheer's Dev Lab is the real deal. They understood the Rochester market and built us a website that speaks directly to our customers. Our online bookings have increased by 40% since we launched. If you're a local business, you need to talk to them."</p>
+                        <h4>- Brenda K., Owner of a restaurant in the South Wedge, Rochester</h4>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"As a health tech startup, we needed a website that was both innovative and highly credible. Zaheer delivered a site that exceeded our every expectation. His local knowledge and technical skill are a powerful combination. He is the go-to web developer in Rochester."</p>
+                        <h4>- Dr. Anil Patel, Founder of a health tech startup near UR Medical Center</h4>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"We needed a robust e-commerce platform to sell our products beyond our physical store in Pittsford. Zaheer built us a fantastic online shop that is secure, fast, and easy for our team to manage. We couldn't be happier with the results and the personalized service."</p>
+                        <h4>- David Chen, Manager of a specialty retail store in Pittsford</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-info">
+            <div class="container">
+                <h2 class="section-title">Let's Build Your Rochester Digital Future</h2>
+                <p>Ready to elevate your Rochester business with a website that gets results? Contact us today for a free, no-obligation consultation. We are excited to learn about your goals and discuss how we can help you succeed in the vibrant Rochester market.</p>
+                <p><strong>Address:</strong> Rawalpindi, Pakistan</p>
+                <p><strong>Phone:</strong> +923361825669</p>
+                <p><strong>Email:</strong> zaheerahmadsafeer2@gmail.com</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Zaheer's Dev Lab. All Rights Reserved. | Proudly Serving Rochester, NY</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Mobile Navigation
+        const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+        const mainNav = document.getElementById('main-nav');
+
+        mobileNavToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+    </script>
+</body>
+</html>

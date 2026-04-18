@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Expert web development services in New York. Zaheer's Dev Lab offers custom websites, e-commerce solutions, and SEO optimization to help your business grow.">
+    <meta name="keywords" content="web development New York, website design NYC, custom websites Albany, e-commerce solutions Buffalo, SEO services Rochester">
+    <meta name="robots" content="index, follow">
+    <title>Zaheer's Dev Lab | Expert Web Development in New York</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #f7a928;
+            --text-color: #3e5055;
+            --section-bg-color: #f5f5f5;
+            --white-color: #fff;
+            --dark-text-on-primary: #3e5055;
+            --box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--dark-text-on-primary);
+        }
+
+        .main-nav {
+            display: flex;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: var(--dark-text-on-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+        
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white-color);
+            box-shadow: var(--box-shadow);
+            border-radius: 5px;
+            padding: 10px 0;
+            z-index: 1001;
+        }
+        
+        .dropdown li {
+            margin: 0;
+        }
+        
+        .dropdown li a {
+            color: var(--text-color);
+            padding: 10px 20px;
+            display: block;
+            white-space: nowrap;
+        }
+        
+        .dropdown li a:hover {
+            background-color: var(--section-bg-color);
+        }
+        
+        .has-dropdown:hover .dropdown {
+            display: block;
+        }
+        
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark-text-on-primary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .section {
+            padding: 80px 15px;
+            background-color: var(--section-bg-color);
+        }
+        
+        .section:nth-of-type(odd) {
+             background-color: var(--white-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .hero {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 100px 15px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-form {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .hero-form h2 {
+            margin-bottom: 20px;
+        }
+
+        .hero-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-form button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            border: 2px solid var(--dark-text-on-primary);
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-form button:hover {
+            background-color: var(--dark-text-on-primary);
+            color: var(--primary-color);
+        }
+
+        .process-grid, .features-grid, .services-grid, .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .process-item, .feature-item, .service-item, .testimonial-item {
+            background: var(--white-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .process-item:hover, .feature-item:hover, .service-item:hover, .testimonial-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .process-item i, .feature-item i, .service-item i {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .process-item h3, .feature-item h3, .service-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .about {
+            padding: 60px 15px;
+        }
+
+        .about-content {
+            flex-direction: column;
+        }
+        
+        .why-choose-us {
+            background: var(--primary-color);
+            color: var(--dark-text-on-primary);
+            padding: 80px 15px;
+            text-align: center;
+        }
+
+        .why-choose-us h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .why-choose-us p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .faq-item {
+            background: var(--white-color);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        .faq-question .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 20px;
+        }
+        
+        .faq-item.active .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+        }
+
+        .testimonial-item h4 {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: var(--text-color);
+        }
+        
+        .testimonial-item h4::before {
+            content: '\2014 \00A0';
+        }
+
+        .contact-info {
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        footer {
+            background-color: var(--text-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 60px;
+        }
+
+        /* Responsive Styles */
+        @media (min-width: 768px) {
+            .process-grid, .features-grid, .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            .hero h1 {
+                font-size: 3.5em;
+            }
+            .hero p {
+                font-size: 1.2em;
+            }
+            .about-content {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .process-grid, .features-grid, .services-grid, .testimonials-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .main-nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: var(--primary-color);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                padding: 20px 0;
+            }
+            .main-nav.active {
+                display: flex;
+            }
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+            nav ul li {
+                margin: 10px 0;
+            }
+            .mobile-nav-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            .has-dropdown .dropdown {
+                display: none;
+                position: static;
+                background-color: transparent;
+                box-shadow: none;
+                padding: 0;
+            }
+            .has-dropdown:hover .dropdown {
+                display: block;
+            }
+            .has-dropdown > a {
+                pointer-events: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: var(--dark-text-on-primary);">Zaheer's Dev Lab</a></div>
+            <button class="mobile-nav-toggle" id="mobile-nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li class="has-dropdown">
+                        <a href="#">Locations</a>
+                        <ul class="dropdown">
+                            <li><a href="rochester.html">Rochester</a></li>
+                            <li><a href="buffalo.html">Buffalo</a></li>
+                            <li><a href="albany.html">Albany</a></li>
+                            <li><a href="syracuse.html">Syracuse</a></li>
+                            <li><a href="ithaca.html">Ithaca</a></li>
+                            <li><a href="utica.html">Utica</a></li>
+                            <li><a href="longisland.html">Long Island</a></li>
+                            <li><a href="binghamton.html">Binghamton</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Premier Web Development Services in New York</h1>
+                <p>
+                    From the bustling streets of NYC to the tech hubs of Buffalo and Albany, Zaheer's Dev Lab crafts bespoke websites that elevate your brand and accelerate your growth. We specialize in creating high-performance, visually stunning, and SEO-optimized web experiences for businesses across New York State.
+                </p>
+                <div class="hero-form">
+                    <h2>Get a Free, No-Obligation Quote Today!</h2>
+                    <form action="#" method="post">
+                        <input type="text" name="name" placeholder="Your Full Name" required>
+                        <input type="email" name="email" placeholder="Your Email Address" required>
+                        <input type="tel" name="phone" placeholder="Your Phone Number">
+                        <button type="submit">Let's Build Something Great</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="section">
+            <div class="container">
+                <h2 class="section-title">Our Proven 3-Step Path to Success</h2>
+                <div class="process-grid">
+                    <div class="process-item">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>1. Discovery & Strategic Planning</h3>
+                        <p>Every successful project begins with a deep understanding of your unique business. We dive into your goals, your target audience in the New York market, and your competitive landscape. This allows us to build a comprehensive strategy and a detailed project roadmap that aligns perfectly with your vision. We don't just build websites; we build strategic assets for your business.</p>
+                    </div>
+                    <div class="process-item">
+                        <i class="fas fa-code"></i>
+                        <h3>2. Creative Design & Precision Development</h3>
+                        <p>This is where your vision comes to life. Our design process is collaborative and focused on creating a user experience that is both intuitive and beautiful. Then, our expert developers get to work, using the latest technologies to build a website that is fast, secure, and responsive on every device. We write clean, efficient code, ensuring your site is a well-oiled machine.</p>
+                    </div>
+                    <div class="process-item">
+                        <i class="fas fa-rocket"></i>
+                        <h3>3. Seamless Launch & Continuous Growth</h3>
+                        <p>The launch of your website is just the beginning of our journey together. We handle the entire deployment process, ensuring a smooth and seamless transition. Post-launch, we offer comprehensive support and maintenance packages to keep your site running at peak performance. We'll monitor, update, and provide data-driven insights to help you continuously grow your online presence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">Your Dedicated Partner in Digital Excellence</h2>
+                        <p>I'm Zaheer Ahmad Safeer, the founder and lead developer at Zaheer's Dev Lab. My passion isn't just about writing code; it's about building powerful digital tools that help businesses like yours thrive in the competitive landscape of New York. I believe in a partnership approach, where clear communication and a deep understanding of your objectives are paramount. My commitment is to deliver a final product that not only meets but exceeds your expectations.</p>
+                        <p>With extensive experience in modern frontend technologies and a proven track record of successful projects, I bring a wealth of technical expertise to the table. But more than that, I bring a dedication to your success. I operate with transparency, keeping you informed at every stage of the project, and I'm not satisfied until you are. Let's work together to create a website that is not just a digital brochure, but a powerful engine for your business growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="container">
+                <h2 class="section-title">Features You Can Count On</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Ironclad Security</h3>
+                        <p>In today's digital world, security is non-negotiable. We build websites with a security-first mindset, implementing best practices to protect your data and your customers' information. From secure authentication to protection against common vulnerabilities, we've got you covered.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h3>Blazing-Fast Performance</h3>
+                        <p>A slow website is a losing website. We optimize every aspect of your site for speed, from image compression to code minification. The result is a lightning-fast experience that keeps users engaged and improves your search engine rankings.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Flawless Mobile Experience</h3>
+                        <p>With the majority of web traffic coming from mobile devices, a responsive design is essential. We ensure your website looks and functions perfectly on every screen size, providing a seamless experience for all your visitors, whether they're on a phone in Manhattan or a desktop in Buffalo.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-search-dollar"></i>
+                        <h3>Built-in Technical SEO</h3>
+                        <p>A beautiful website is useless if no one can find it. We build every site on a solid foundation of technical SEO, ensuring that search engines can easily crawl, index, and rank your content. This gives you a head start in the race to the top of the search results for the New York market.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-database"></i>
+                        <h3>Automated Weekly Backups</h3>
+                        <p>Peace of mind is priceless. We implement automated weekly backups of your entire website, so you can rest easy knowing that your valuable data is safe and can be restored quickly in the unlikely event of a problem. Your digital asset is always protected.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-tools"></i>
+                        <h3>Effortless Content Management</h3>
+                        <p>You shouldn't need a degree in computer science to update your own website. We can build your site on a user-friendly Content Management System (CMS) that makes it easy for you to add, edit, and manage your content without any technical expertise. You're in control.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-choose-us" class="section why-choose-us">
+            <div class="container">
+                <h2 class="section-title" style="color: var(--dark-text-on-primary)">Why Choose Zaheer's Dev Lab?</h2>
+                <p>In a market as dynamic and demanding as New York's, a generic, one-size-fits-all website just won't cut it. You need a digital presence that is as ambitious and unique as your business. At Zaheer's Dev Lab, we don't just build websites; we build strategic partnerships. We take the time to understand your specific needs and the nuances of your local market, whether you're targeting the financial district of NYC, the tech scene in Buffalo, or the state capital in Albany. Our personalized approach, combined with our deep technical expertise, ensures that you get a website that not only looks great but also delivers tangible results. We are committed to your success, and we have the skills and dedication to help you achieve it.</p>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="container">
+                <h2 class="section-title">Our Core Services</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <i class="fas fa-palette"></i>
+                        <h3>Custom Website Design</h3>
+                        <p>We create visually stunning, one-of-a-kind designs that capture the essence of your brand and provide an exceptional user experience. Your website will be a true reflection of your business's quality and professionalism.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-code"></i>
+                        <h3>Custom Theme Development</h3>
+                        <p>For those who need more than a template, we build custom themes from the ground up. This gives you complete control over the look, feel, and functionality of your site, ensuring it meets your exact specifications.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-cogs"></i>
+                        <h3>API Integration</h3>
+                        <p>We can seamlessly integrate your website with a wide range of third-party services, from payment gateways and CRMs to social media feeds and mapping tools. This extends the power of your website and streamlines your business operations.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>E-commerce Solutions</h3>
+                        <p>Ready to sell online? We build robust, secure, and user-friendly e-commerce websites that make it easy for you to manage your products and for your customers to make purchases. We'll help you tap into the massive New York online market.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>SEO Optimization</h3>
+                        <p>Our SEO services go beyond the technical basics. We offer comprehensive on-page and off-page optimization strategies to help you climb the search engine rankings and attract more qualified leads from your target audience in New York.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-headset"></i>
+                        <h3>Ongoing Support & Maintenance</h3>
+                        <p>A website is a living entity that needs ongoing care. We offer a range of support and maintenance packages to keep your site secure, updated, and performing at its best, so you can focus on running your business.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="container">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What is the process for getting started?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Simply fill out the contact form on our website or give us a call. We'll schedule a free consultation to discuss your project and provide a detailed proposal.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How long does it take to build a website?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>The timeline depends on the complexity of the project. A typical business website takes 4-6 weeks from start to finish.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you provide website maintenance services?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we offer ongoing maintenance and support packages to ensure your website remains secure, up-to-date, and performing at its best.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How much does a new website cost?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>The cost of a website varies greatly depending on the scope and complexity. We provide a detailed, itemized quote after our initial consultation. Contact us for a free estimate tailored to your specific needs.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Will I be able to update the website myself?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes. We can build your website on a user-friendly Content Management System (CMS) that allows you to easily update content, images, and other elements without any coding knowledge. We also provide training to get you started.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What kind of New York businesses do you work with?</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We work with a wide range of businesses across New York State, from small local shops in Rochester to tech startups in NYC and professional services firms in Albany. Our solutions are customized to fit the unique needs of each client, regardless of their industry or size.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section">
+            <div class="container">
+                <h2 class="section-title">Don't Just Take Our Word For It</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-item">
+                        <p>"Working with Zaheer's Dev Lab was an absolute pleasure. They took our outdated website and transformed it into a modern, professional, and highly effective sales tool. Our online leads have doubled since the new site launched. I can't recommend them enough for any business in New York looking to make a real impact online."</p>
+                        <h4>- Sarah L., Owner of a boutique in SoHo, NYC</h4>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"As a startup in the competitive Buffalo tech scene, we needed a website that could stand out. Zaheer delivered in a big way. He was professional, creative, and incredibly responsive throughout the entire process. The final product exceeded all our expectations. We're already planning our next project with him."</p>
+                        <h4>- Mark T., Founder of a tech startup in Buffalo</h4>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"I needed a simple, elegant, and easy-to-manage website for my consulting business in Albany. Zaheer's Dev Lab provided exactly that, and at a very reasonable price. The process was smooth, and the communication was excellent. I'm thrilled with the result and would recommend them to anyone."</p>
+                        <h4>- David R., Independent Consultant in Albany</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-info">
+            <div class="container">
+                <h2 class="section-title">Let's Build Your Digital Future</h2>
+                <p>Ready to take your business to the next level with a stunning, high-performance website? Contact us today for a free, no-obligation consultation. We're excited to hear your ideas and discuss how we can help you achieve your goals in the vibrant New York market.</p>
+                <p><strong>Address:</strong> Rawalpindi, Pakistan</p>
+                <p><strong>Phone:</strong> +923361825669</p>
+                <p><strong>Email:</strong> zaheerahmadsafeer2@gmail.com</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Zaheer's Dev Lab. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Mobile Navigation
+        const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+        const mainNav = document.getElementById('main-nav');
+
+        mobileNavToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+    </script>
+</body>
+</html>
